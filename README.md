@@ -1,27 +1,33 @@
-webapp-forensics-lab
-Vulnerable web application, attack simulation, and digital forensic investigation
+Web Application Forensics Lab
 
-Web Application Attack and Forensic Investigation Lab
+This repository documents the design of a dedicated web application security forensics environment used to simulate security incidents, analyze server-side artifacts, and identify Indicators of Compromise (IoCs).
 
-Overview
-This project demonstrates the design of a small vulnerable web application, followed by simulated web attacks and a full digital forensic investigation.The goal is to understand how web vulnerabilities are exploited and how forensic evidence can be collected and analyzed on a Linux system.
 
-Technologies Used
-- Ubuntu Linux
-- Apache, PHP, MySQL
-- Kali Linux
-- Burp Suite, SQLmap
-- Linux Logs, Autopsy
+Lab Architecture & Setup
+Operating System: Ubuntu Server (running hosted Apache2 & MySQL)
+Monitoring Tools: custom Bash log parsing scripts
+Log Artifacts Analyzed:
+`/var/log/apache2/access.log` (Web traffic entry records)
+`/var/log/apache2/error.log` (Server execution and PHP anomalies)
+`/var/log/auth.log` (System login authentication telemetry)
 
-Project Phases
-1. Vulnerable web application development
-2. Attack simulation (SQL Injection, File Upload)
-3. Evidence collection
-4. Forensic analysis
-5. Reporting and remediation
 
-Repository Structure
-See folders for application code, documentation, and investigation artifacts.
+Attack Scenarios and Forensic Evidence
 
-This project is for educational purposes only.
-All attacks were performed in a controlled lab environment.
+Case Study 1: Directory Brute-Forcing Discovery
+The Incident: An automated tool was used to attempt to locate sensitive configuration files.
+Evidence Collection: Analyzed Apache access logs. Identified structured patterns of high-frequency requests returning `404 Not Found` statuses sequentially from a single IP.
+Analysis:The rapid timestamps and default Go/Python user-agents strongly indicate automated tool utilization (e.g Gobuster).
+
+Case Study 2: Log Analysis for Web Shell Execution
+The Incident: I uploaded a malicious PHP file (`shell.php`) and executed arbitrary commands on the system.
+Evidence Collection: Queried server logs using `grep` to extract commands executed via query parameters.
+
+Resulting Threat Vector Trace:
+Discovered execution trails showing: `GET /uploads/shell.php?cmd=whoami HTTP/1.1 200`
+This confirmed system compromise and established the initial point of network execution.
+
+
+Remediation and Defensive Controls
+1. Log Hardening: Configured remote syslog forwarding to store logs on an isolated server, preventing attackers from wiping their traces.
+2. Access Rules: Implemented Directory access restrictions on upload folders to disable the execution of PHP scripts (`engine = off` inside `.htaccess`).
