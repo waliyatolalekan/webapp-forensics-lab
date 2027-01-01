@@ -4,7 +4,7 @@ This repository documents the design of a dedicated web application security for
 
 
 Lab Architecture & Setup
-Operating System: Ubuntu Server (running hosted Apache2 & MySQL)
+Operating System: Kali Linux on VMware (Apache2, PHP, MariaDB)
 Monitoring Tools: custom Bash log parsing scripts
 Log Artifacts Analyzed:
 `/var/log/apache2/access.log` (Web traffic entry records)
@@ -13,15 +13,10 @@ Log Artifacts Analyzed:
 
 
 Attack Scenarios and Forensic Evidence
-
-Case Study 1: Directory Brute-Forcing Discovery
+Directory Brute-Forcing Discovery
 The Incident: An automated tool was used to attempt to locate sensitive configuration files.
 Evidence Collection: Analyzed Apache access logs. Identified structured patterns of high-frequency requests returning `404 Not Found` statuses sequentially from a single IP.
 Analysis:The rapid timestamps and default Go/Python user-agents strongly indicate automated tool utilization (e.g Gobuster).
-
-Case Study 2: Log Analysis for Web Shell Execution
-The Incident: I uploaded a malicious PHP file (`shell.php`) and executed arbitrary commands on the system.
-Evidence Collection: Queried server logs using `grep` to extract commands executed via query parameters.
 
 Resulting Threat Vector Trace:
 Discovered execution trails showing: `GET /uploads/shell.php?cmd=whoami HTTP/1.1 200`
